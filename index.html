@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Elijah's Christmas List 2026. Access granted.">
+  <title>Elijah's Christmas List 2026</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000'/%3E%3Cpath d='M8 1 3 8h3l-3 5h10l-3-5h3z' fill='%2339ff6a'/%3E%3Crect x='7' y='13' width='2' height='2' fill='%2339ff6a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Decide before first paint whether the intro will play, so the page never flashes.
+    (function () {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var seen = false;
+      try { seen = sessionStorage.getItem('xmas-intro-seen') === '1'; } catch (e) {}
+      if (!reduce && !seen) document.documentElement.classList.add('intro-on');
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- ===================== INTRO (plays once per visit) ===================== -->
+  <div id="intro" class="intro" aria-label="Intro animation" aria-live="polite">
+    <button id="skip-intro" class="btn skip-btn" type="button">SKIP &gt;&gt;</button>
+
+    <section class="stage stage-hack" id="stage-hack">
+      <div class="hack-box">
+        <pre class="hack-log" id="hack-log"></pre>
+        <p class="hack-title">HACKING INTO SANTA'S MAINFRAME...</p>
+        <div class="bar" aria-hidden="true"><div class="bar-fill" id="hack-fill"></div></div>
+        <p class="hack-status"><span id="hack-pct">0%</span> <span id="hack-msg"></span><span class="cursor">_</span></p>
+      </div>
+    </section>
+
+    <section class="stage stage-welcome" id="stage-welcome">
+      <h1 class="welcome-text" id="welcome-text">WELCOME TO THE BEST CHRISTMAS LIST YA EVER DID SEE!</h1>
+    </section>
+
+    <canvas class="boom-canvas" id="boom-canvas" aria-hidden="true"></canvas>
+
+    <section class="stage stage-moose" id="stage-moose">
+      <div class="moose-track">
+        <div class="rider" id="rider">
+          <span class="bully" id="bully">BULLY!</span>
+          <canvas id="moose-canvas" width="128" height="106" aria-label="Theodore Roosevelt riding a bull moose and waving an American flag"></canvas>
+        </div>
+        <div class="ground" aria-hidden="true"></div>
+      </div>
+      <p class="moose-caption">PRESIDENTIAL ESCORT EN ROUTE<span class="cursor">_</span></p>
+      <div class="bar bar-small" aria-hidden="true"><div class="bar-fill" id="moose-fill"></div></div>
+      <p class="moose-sub">LOADING CHRISTMAS LIST...</p>
+    </section>
+  </div>
+
+  <!-- ============================== MAIN SITE ============================== -->
+  <div id="app" class="app">
+    <header class="topbar">
+      <div class="title-block">
+        <p class="prompt">C:\NORTHPOLE\LISTS&gt; run elijah_2026.exe</p>
+        <p class="site-title"><a href="#/">ELIJAH'S CHRISTMAS LIST 2026</a><span class="cursor">_</span></p>
+      </div>
+      <aside class="countdown" aria-label="Countdown to Christmas">
+        <p class="cd-label" id="cd-label">&gt; T-MINUS TO CHRISTMAS</p>
+        <div class="cd-grid" id="cd-grid">
+          <div><span class="cd-num" id="cd-d">--</span><span class="cd-unit">DAYS</span></div>
+          <div><span class="cd-num" id="cd-h">--</span><span class="cd-unit">HRS</span></div>
+          <div><span class="cd-num" id="cd-m">--</span><span class="cd-unit">MIN</span></div>
+          <div><span class="cd-num" id="cd-s">--</span><span class="cd-unit">SEC</span></div>
+        </div>
+      </aside>
+    </header>
+
+    <div class="layout">
+      <nav class="sidebar" aria-label="Extras">
+        <p class="sidebar-head">/// EXTRAS</p>
+        <ul>
+          <li><a class="tab" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer">&gt; Get to know who you're shopping for</a></li>
+          <li><button class="tab" type="button" id="open-duck">&gt; Duck?</button></li>
+          <li><button class="tab" type="button" id="open-scanner">&gt; Naughty or Nice Scanner</button></li>
+        </ul>
+      </nav>
+
+      <main class="main" id="main">
+        <section id="view-home" class="view">
+          <h2 class="view-title" tabindex="-1">&gt; SELECT A CATEGORY</h2>
+          <p class="hint">Pick a category to see the items. Every link opens the store page in a new tab.</p>
+          <div class="cat-grid" id="cat-grid"></div>
+        </section>
+
+        <section id="view-list" class="view" hidden>
+          <a href="#/" class="btn back-btn">&lt; BACK TO CATEGORIES</a>
+          <h2 class="view-title" id="list-title" tabindex="-1"></h2>
+          <ul class="item-list" id="item-list"></ul>
+          <a href="#/" class="btn back-btn back-bottom">&lt; BACK TO CATEGORIES</a>
+        </section>
+
+        <section id="view-error" class="view" hidden>
+          <h2 class="view-title" tabindex="-1">&gt; ERROR: items.js has a typo</h2>
+          <p class="hint">The list file couldn't be read. Open <code>items.js</code> on GitHub and check that every item line
+            has its quote marks <code>" "</code> and ends with a comma. (See the instructions at the top of that file.)</p>
+        </section>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <p>SESSION SECURE // NO ELVES WERE HARMED // <span id="year-tag">2026</span></p>
+    </footer>
+  </div>
+
+  <!-- ============================== POP-UPS ============================== -->
+  <dialog class="term-window" id="duck-dialog" aria-labelledby="duck-title">
+    <div class="win-bar">
+      <span id="duck-title">DUCK.EXE</span>
+      <button class="win-close" type="button" data-close aria-label="Close">[X]</button>
+    </div>
+    <div class="win-body duck-body">
+      <canvas id="duck-canvas" width="48" height="40" aria-label="A pixel art duck"></canvas>
+      <p class="duck-caption" id="duck-caption">&gt; It's a duck.<span class="cursor">_</span></p>
+      <button class="btn" type="button" id="quack-btn">QUACK</button>
+    </div>
+  </dialog>
+
+  <dialog class="term-window" id="scan-dialog" aria-labelledby="scan-title">
+    <div class="win-bar">
+      <span id="scan-title">NAUGHTY_OR_NICE.EXE</span>
+      <button class="win-close" type="button" data-close aria-label="Close">[X]</button>
+    </div>
+    <div class="win-body">
+      <pre class="scan-log" id="scan-log" aria-hidden="true"></pre>
+      <p class="scan-status" id="scan-status">ANALYZING BEHAVIOR...</p>
+      <div class="bar" aria-hidden="true"><div class="bar-fill" id="scan-fill"></div></div>
+      <p class="scan-result" id="scan-result" role="status"></p>
+      <button class="btn" type="button" id="rescan-btn" hidden>RUN SCAN AGAIN</button>
+    </div>
+  </dialog>
+
+  <script src="items.js"></script>
+  <script src="pixel-art.js"></script>
+  <script src="intro.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
