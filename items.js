@@ -10,15 +10,18 @@
    TO ADD AN ITEM
    1. On the GitHub website, open this file (items.js) and click the
       pencil icon ("Edit this file") in the top-right of the file.
-   2. Scroll down to the category you want (TOOLS, HOME, NEEDS, FOOD or FUN).
+   2. Scroll down to the category you want (TOOLS, HOME, NEEDS, FOOD, FUN
+      or MY LOVE).
    3. Copy any one item line from that section and paste it on a new line
       right below it.
    4. Change the words INSIDE the quote marks:
-        category  ->  must be one of:  Tools, Home, Needs, Food, Fun
+        category  ->  must be one of:  Tools, Home, Needs, Food, Fun, My Love
         name      ->  what the item is called (what people will see)
         link      ->  the full web address of the product page
                       (copy it from your browser's address bar; it should
                       start with https://)
+        price     ->  OPTIONAL. Add  , price: "$25"  before the closing }
+                      to show a price (see the MY LOVE items for examples).
    5. Click the green "Commit changes..." button, then "Commit changes" again.
       The website updates by itself in a minute or two.
 
@@ -75,5 +78,27 @@ var ITEMS = [
   { category: "Fun", name: "V-Bucks", link: "https://store.epicgames.com/discover/v-bucks?lang=en-US" },
   { category: "Fun", name: "Raspberry Pi M.2 HAT", link: "https://vilros.com/products/raspberry-pi-m-2-hat-for-raspberry-pi-5?src=raspberrypi&variant=40931912122462" },
   { category: "Fun", name: "Raspberry Pi SSD", link: "https://www.raspberrypi.com/products/ssd/" },
+
+  // ---------------------------- MY LOVE ----------------------------
+  { category: "My Love", name: "Blueberry Pants", link: "https://thebeachclubshop.com/products/blueberry-pants?variant=50644183384257", price: "$60" },
+  { category: "My Love", name: "Woodhouse Spa (Raleigh, NC)", link: "https://locations.woodhousespas.com/north-carolina/raleigh/4204-six-forks-rd/", price: "$100" },
+  { category: "My Love", name: "Momcozy BumpEase Maternity Belly Band", link: "https://momcozy.com/products/momcozy-bellyembrace-maternity-belly-band?variant=46973892001990&utm_source=google&utm_source=google&utm_medium=cpc&utm_medium=cpc&utm_campaign=Multifeeds-2.18-US&utm_campaign=cn%3AGary-Sale-Pla-US-%E6%9C%8D%E7%BA%BA%E5%93%81%E7%BA%BF-%E6%89%98%E8%85%B9%E5%B8%A6YB001-20261029-%E6%8E%92%E9%99%A4-BFCM2026%7Ccid%3A24414804184&utm_content=BumpEase+-+Momcozy+Ergonest+Maternity+Belly+Band&utm_content=l2%3A%7Cnet%3Ag%7Cpl%3A%7Cagid%3A202525361478%7Cassetgid%3A&utm_term=l3%3A%7Ckw%3A%7Cmt%3A%7Ccrid%3A829861376824&utm_id=cid%3A24414804184%7Csrcid%3A%7Bsourceid%7D%7Cpid%3Ashopify_USA_8239681470662_43883330633926%7Ctgid%3Apla-2371224091383&ot_source=google&ot_medium=paidads&ot_cam=24414804184&ot_grp=202525361478&ot_ad=829861376824&ot_asset_grp=&gad_source=1&gad_campaignid=24414804184&gbraid=0AAAAABRAzw3Mk8SNgzty9D1m3vpygWYiD&gclid=Cj0KCQiA8OrXBhDEARIsAECtlx7e1ozmIGrMdEWlmvzBpTPuKDDWDxJ8lg7Te7zIzvOEt8WHNWl_JtgaAvVVEALw_wcB", price: "$59.99" },
+  { category: "My Love", name: "Baggu Medium Nylon Crescent Bag", link: "https://baggu.com/products/medium-nylon-crescent-bag-wild-plum", price: "$56" },
+  { category: "My Love", name: "Aerie Sunday Soft Plush Wide Leg Pant", link: "https://www.ae.com/us/en/p/aerie/bottoms/pants/aerie-sunday-soft-plush-wide-leg-pant/0701_8941_169", price: "$35" },
+  { category: "My Love", name: "Blueberry Long Sleeve", link: "https://thebeachclubshop.com/collections/the-autumn-edit/products/blueberry-long-sleeve-tee?variant=50643805208769", price: "$55" },
+  { category: "My Love", name: "Aerie Gift Card", link: "https://www.amazon.com/Aerie-Gift-Card-50/dp/B08DQLG2JB/ref=sr_1_32?sr=8-32", price: "$50" },
+  { category: "My Love", name: "Robe Fruit", link: "https://djerfavenue.com/en-us/robe-fruit/", price: "$155" },
+  { category: "My Love", name: "Acadian Pregnancy Pillow Cover", link: "https://wildbird.co/products/acadian-pregnancy-pillow-cover", price: "$48" },
+  { category: "My Love", name: "Aerie Sunday Soft Plush Crew Sweater", link: "https://www.ae.com/us/en/p/aerie/tops/sweaters-cardigans/aerie-sunday-soft-plush-crew-sweater/0745_4187_169", price: "$59.95" },
+  { category: "My Love", name: "Blue Mother Crewneck", link: "https://thebeachclubshop.com/products/mother-boxy-crewneck?_pos=1&_sid=c68362734&_ss=r", price: "$54" },
+  { category: "My Love", name: "Starbucks Gift Card", link: "https://www.amazon.com/dp/B0FFTG651K", price: "$50" },
+  { category: "My Love", name: "Me Parfum Gift Set", link: "https://www.ulta.com/p/me-parfum-gift-set-pimprod2062457?sku=2661997" },
+  { category: "My Love", name: "SKIMS Maternity Nursing Scoop Bralette (Soot)", link: "https://skims.com/products/cotton-jersey-maternity-nursing-scoop-bralette-soot?variant=47895605018977&wpsrc=Google%20AdWords&wpcid=22988025337&wpscid=186483609962&wpcrid=772541311561&wpkwid=pla-1185041286166&wpkwn=&wpkmatch=&wpsnetn=g&utm_campaign=US_PLA_NonBrand_Bras_XX&utm_source=google&utm_content=Shopping%20-%20NonBrand%20-%20Bras&utm_term=&utm_medium=cpc&gad_source=1&gad_campaignid=22988025337&gbraid=0AAAAABXxPQJ6x6pfw32drrxFefM51BJoh&gclid=Cj0KCQiA8OrXBhDEARIsAECtlx5uQdTD6U521c9TwEgz7r0HIGSSrponWRB0B56Z17M6_CxBoGvDJNAaApdMEALw_wcB", price: "$32" },
+  { category: "My Love", name: "MOMANDA Maternity Leggings (Black, Medium)", link: "https://www.amazon.com/dp/B0G13KNWHC?tag=giftful04-20&linkCode=ogi&th=1&psc=1", price: "$32" },
+  { category: "My Love", name: "Dainty Mama Necklace (Caitlyn Minimalist)", link: "https://www.etsy.com/listing/880526189/dainty-mama-necklace-by-caitlyn?ls=s&ga_order=most_relevant&ga_search_type=all&ga_view_type=gallery&ga_search_query=mama+necklace+gold&ref=sr_gallery-1-1&organic_search_click=1&pro=1&frs=1&bes=1&sts=1&content_source=2006f2ba-c64a-4fe4-a85c-967aaaa19d46%253ALTb722f40546f21c938338a4d78697085c19ec2b0f&logging_key=2006f2ba-c64a-4fe4-a85c-967aaaa19d46%3ALTb722f40546f21c938338a4d78697085c19ec2b0f", price: "$30.10" },
+  { category: "My Love", name: "UGG Tasman II Slippers (Chestnut, Size 11)", link: "https://www.ugg.com/women-slippers/tasman-ii/1174470.html?dwvar_1174470_color=MNL&dwvar_1174470_size=8", price: "$89.99" },
+  { category: "My Love", name: "Rhode Peptide Eye Prep", link: "https://www.rhodeskin.com/products/peptide-eye-prep-r-icon", price: "$25" },
+  { category: "My Love", name: "Fresh Tan Medium Roast Coffee", link: "https://natscafe.shop/products/fresh-tan-medium-roast", price: "$25" },
+  { category: "My Love", name: "Her full Giftful wishlist (shows what's already been bought)", link: "https://giftful.com/wishlists/8zkK1T4B8q6Js5d4tIgj" },
 
 ];

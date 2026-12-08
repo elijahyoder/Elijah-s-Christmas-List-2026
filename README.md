@@ -13,7 +13,7 @@ instructions at the top of the file. Each item is one line:
 { category: "Tools", name: "Knipex Screwdriver Set", link: "https://..." },
 ```
 
-Categories: `Tools`, `Home`, `Needs`, `Food`, `Fun`.
+Categories: `Tools`, `Home`, `Needs`, `Food`, `Fun`, `My Love`. You can also add an optional `price: "$25"`.
 
 ## Files
 

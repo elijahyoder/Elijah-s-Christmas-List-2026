@@ -280,7 +280,7 @@ html.intro-on .app { visibility: hidden; }
 
 .cat-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
 .cat-btn {
@@ -384,6 +384,19 @@ html.intro-on .app { visibility: hidden; }
 #rescan-btn { display: block; margin: 0 auto; }
 #rescan-btn[hidden] { display: none; }
 
+.item-price { color: var(--green); font-size: 16px; white-space: nowrap; }
+
+.jaxon-intro { margin: 0 0 12px; color: var(--green-mid); font-size: 15px; }
+.jaxon-progress { margin: 0 0 6px; font-size: 14px; color: var(--green-mid); }
+.jaxon-q { margin: 0 0 14px; font-size: 20px; color: var(--pale); }
+.jaxon-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.jaxon-opt { text-align: left; font-size: 17px; }
+.jaxon-opt:disabled { opacity: .35; cursor: default; background: transparent; color: var(--green); text-decoration: line-through; }
+.jaxon-opt.right:disabled { opacity: 1; background: var(--green); color: #000; text-decoration: none; }
+.jaxon-feedback { margin: 14px 0 0; min-height: 1.5em; font-weight: bold; text-align: center; }
+.jaxon-done { margin: 6px 0 16px; font-size: clamp(22px, 5vw, 30px); font-weight: bold; text-align: center; color: var(--pale); }
+.jaxon-go { display: block; text-align: center; }
+
 /* ==========================================================================
    PHONES & TABLETS
    ========================================================================== */
@@ -395,7 +408,7 @@ html.intro-on .app { visibility: hidden; }
   .layout { grid-template-columns: 1fr; gap: 18px; margin-top: 16px; }
   .sidebar { position: static; order: 2; }
   .main { order: 1; }
-  .cat-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .cat-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .cat-btn { min-height: 120px; padding: 14px 12px; }
   .cat-name { font-size: 22px; }
 }
@@ -406,6 +419,7 @@ html.intro-on .app { visibility: hidden; }
   .cd-num { font-size: 24px; }
   .item-list li { flex-direction: column; align-items: flex-start; gap: 10px; }
   .item-link { align-self: stretch; text-align: center; }
+  .jaxon-options { grid-template-columns: 1fr; }
 }
 
 /* ==========================================================================

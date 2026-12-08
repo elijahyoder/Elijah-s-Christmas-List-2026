@@ -5,14 +5,15 @@
 (function () {
   'use strict';
 
-  var CATEGORIES = ['Tools', 'Home', 'Needs', 'Food', 'Fun'];
-  var ALIASES = { hobbies: 'Fun', hobby: 'Fun', need: 'Needs', tool: 'Tools' };
+  var CATEGORIES = ['Tools', 'Home', 'Needs', 'Food', 'Fun', 'My Love'];
+  var ALIASES = { hobbies: 'Fun', hobby: 'Fun', need: 'Needs', tool: 'Tools', mylove: 'My Love', love: 'My Love' };
   var ICONS = {
     Tools: '  _____\n |_____|==\n   | |',
     Home:  '    /\\\n   /  \\\n  |_[]_|',
     Needs: '  _||_\n |    |\n |____|',
     Food:  '  .--.\n (____)\n  \\__/',
-    Fun:   '    o\n   /|\n  /_|___'
+    Fun:   '    o\n   /|\n  /_|___',
+    'My Love': ' _   _\n( `v\' )\n `._.\''
   };
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -22,6 +23,7 @@
   function normalizeCategory(raw) {
     var c = String(raw || '').trim();
     var lower = c.toLowerCase();
+    if (ALIASES[lower.replace(/\s+/g, '')]) return ALIASES[lower.replace(/\s+/g, '')];
     if (ALIASES[lower]) return ALIASES[lower];
     for (var i = 0; i < CATEGORIES.length; i++) if (CATEGORIES[i].toLowerCase() === lower) return CATEGORIES[i];
     return c ? c.charAt(0).toUpperCase() + c.slice(1) : 'Other';
@@ -36,7 +38,7 @@
       if (!it) return;
       var cat = normalizeCategory(it.category);
       if (!byCat[cat]) { byCat[cat] = []; cats.push(cat); }
-      byCat[cat].push({ name: String(it.name || '(unnamed item)').trim(), link: String(it.link || '').trim() });
+      byCat[cat].push({ name: String(it.name || '(unnamed item)').trim(), link: String(it.link || '').trim(), price: String(it.price || '').trim() });
     });
     return { categories: cats, byCat: byCat };
   }
@@ -85,6 +87,13 @@
       var name = document.createElement('span');
       name.className = 'item-name';
       name.textContent = it.name;
+      if (it.price) {
+        var price = document.createElement('span');
+        price.className = 'item-price';
+        price.textContent = it.price;
+        name.appendChild(document.createTextNode(' '));
+        name.appendChild(price);
+      }
       li.appendChild(name);
       if (/^https?:\/\//i.test(it.link)) {
         var a = document.createElement('a');
@@ -230,6 +239,81 @@
     }, reduceMotion ? 150 : 85);
   }
 
+  // For Jaxon Only: answer every question right to unlock the link.
+  var JAXON_URL = 'https://cinejoy.pk/series/37854-one-piece-1999?season=21';
+  var JAXON_QUESTIONS = [
+    { q: 'What is 2 + 4?', options: ['24', '6', '7', '42'], answer: '6' },
+    { q: 'What is 10 x 8?', options: ['18', '108', '80', '800'], answer: '80' },
+    { q: 'If David had 7 apples, gave 4 to Jacob, then bought 8 more, but then gave 3 to Levi, how many apples does he have left?',
+      options: ['11', '4', '8', 'Jacob ate them all'], answer: '8' }
+  ];
+  var WRONG = ['NOPE! Try again, Jaxon.', 'ERROR 404: CORRECT ANSWER NOT FOUND. Try again.', 'Close... but no. Try again!', 'The elves are laughing. Try again.'];
+  var jaxonStep = 0, wrongN = 0, jaxonTimer = null;
+
+  function renderJaxon() {
+    var body = $('jaxon-body');
+    body.textContent = '';
+    var fb = $('jaxon-feedback');
+    if (jaxonStep >= JAXON_QUESTIONS.length) {
+      $('jaxon-progress').textContent = 'ALL ' + JAXON_QUESTIONS.length + ' CORRECT';
+      var done = document.createElement('p');
+      done.className = 'jaxon-done';
+      done.textContent = 'ACCESS GRANTED, JAXON.';
+      var a = document.createElement('a');
+      a.className = 'btn jaxon-go';
+      a.href = JAXON_URL; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.textContent = 'CLAIM YOUR PRIZE ▶';
+      body.appendChild(done); body.appendChild(a);
+      fb.textContent = '';
+      a.focus();
+      return;
+    }
+    var item = JAXON_QUESTIONS[jaxonStep];
+    $('jaxon-progress').textContent = 'QUESTION ' + (jaxonStep + 1) + ' OF ' + JAXON_QUESTIONS.length;
+    var q = document.createElement('p');
+    q.className = 'jaxon-q';
+    q.textContent = '> ' + item.q;
+    var grid = document.createElement('div');
+    grid.className = 'jaxon-options';
+    item.options.forEach(function (opt, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn jaxon-opt';
+      b.textContent = String.fromCharCode(65 + i) + ') ' + opt;
+      b.addEventListener('click', function () { answerJaxon(opt, b); });
+      grid.appendChild(b);
+    });
+    body.appendChild(q); body.appendChild(grid);
+  }
+
+  function answerJaxon(opt, btn) {
+    var fb = $('jaxon-feedback');
+    if (opt !== JAXON_QUESTIONS[jaxonStep].answer) {
+      fb.textContent = WRONG[wrongN++ % WRONG.length];
+      btn.disabled = true;
+      return;
+    }
+    var buttons = document.querySelectorAll('.jaxon-opt');
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = true;
+    btn.classList.add('right');
+    fb.textContent = 'CORRECT!';
+    jaxonStep++;
+    if (jaxonStep >= JAXON_QUESTIONS.length) {
+      window.open(JAXON_URL, '_blank', 'noopener'); // the last right answer takes you straight there
+      renderJaxon();
+      return;
+    }
+    clearTimeout(jaxonTimer);
+    jaxonTimer = setTimeout(function () { fb.textContent = ''; renderJaxon(); var f = document.querySelector('.jaxon-opt'); if (f) f.focus(); }, 700);
+  }
+
+  function openJaxon() {
+    jaxonStep = 0; wrongN = 0;
+    $('jaxon-feedback').textContent = '';
+    renderJaxon();
+    openDialog($('jaxon-dialog'));
+  }
+
   /* ------------------------------- START ------------------------------- */
   function start() {
     data = loadItems();
@@ -247,6 +331,8 @@
     $('quack-btn').addEventListener('click', quack);
     $('open-scanner').addEventListener('click', function () { openDialog(scanDlg); runScan(); });
     $('rescan-btn').addEventListener('click', runScan);
+    wireDialog($('jaxon-dialog'), function () { clearTimeout(jaxonTimer); });
+    $('open-jaxon').addEventListener('click', openJaxon);
 
     Intro.play(function () {
       var h = document.querySelector('.view:not([hidden]) .view-title');

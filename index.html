@@ -78,6 +78,7 @@
           <li><a class="tab" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer">&gt; Get to know who you're shopping for</a></li>
           <li><button class="tab" type="button" id="open-duck">&gt; Duck?</button></li>
           <li><button class="tab" type="button" id="open-scanner">&gt; Naughty or Nice Scanner</button></li>
+          <li><button class="tab" type="button" id="open-jaxon">&gt; For Jaxon Only</button></li>
         </ul>
       </nav>
 
@@ -132,6 +133,19 @@
       <div class="bar" aria-hidden="true"><div class="bar-fill" id="scan-fill"></div></div>
       <p class="scan-result" id="scan-result" role="status"></p>
       <button class="btn" type="button" id="rescan-btn" hidden>RUN SCAN AGAIN</button>
+    </div>
+  </dialog>
+
+  <dialog class="term-window" id="jaxon-dialog" aria-labelledby="jaxon-title">
+    <div class="win-bar">
+      <span id="jaxon-title">FOR_JAXON_ONLY.EXE</span>
+      <button class="win-close" type="button" data-close aria-label="Close">[X]</button>
+    </div>
+    <div class="win-body">
+      <p class="jaxon-intro">&gt; IDENTITY CHECK. Only Jaxon can solve these.<br>&gt; Get them all right to unlock your prize.</p>
+      <p class="jaxon-progress" id="jaxon-progress"></p>
+      <div id="jaxon-body"></div>
+      <p class="jaxon-feedback" id="jaxon-feedback" role="status"></p>
     </div>
   </dialog>
 
